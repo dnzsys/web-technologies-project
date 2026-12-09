@@ -5,9 +5,10 @@ export function searchEvents(
   text: string
 ): CampusEvent[] {
   const q = text.trim().toLocaleLowerCase("tr-TR");
-  return list.filter((e) =>
-    e.title.toLocaleLowerCase("tr-TR").includes(q) ||
-    e.description.toLocaleLowerCase("tr-TR").includes(q)
+  return list.filter(
+    (e) =>
+      e.title.toLocaleLowerCase("tr-TR").includes(q) ||
+      e.description.toLocaleLowerCase("tr-TR").includes(q)
   );
 }
 
@@ -23,6 +24,5 @@ export function findEventById(
   list: CampusEvent[],
   id: string
 ): CampusEvent | undefined {
-  return list.find((e) => e.id === id);
+  return list.find((e) => e._id === id);
 }
-

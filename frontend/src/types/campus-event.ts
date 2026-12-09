@@ -1,7 +1,7 @@
 export type Category = "Seminer" | "Atölye" | "Söyleşi" | "Yarışma";
 
 export interface CampusEvent {
-  id: string;
+  _id: string;
   title: string;
   category: Category;
   capacity: number;
@@ -9,7 +9,18 @@ export interface CampusEvent {
   time: string;
   location: string;
   description: string;
+  owner: string;
   image?: string;
+}
+
+export interface EventPayload {
+  title: string;
+  category: Category;
+  capacity: number;
+  date: string;
+  time: string;
+  location: string;
+  description: string;
 }
 
 export interface EventFormData {
