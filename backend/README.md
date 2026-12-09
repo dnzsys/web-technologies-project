@@ -26,6 +26,7 @@ npm start
 | `MONGODB_URI` | `mongodb://127.0.0.1:27017/kampus` | MongoDB (yerel veya Atlas) bağlantı adresi |
 | `JWT_SECRET` | `change-this-to-a-long-random-secret` | JWT imzalama gizli anahtarı (zorunlu) |
 | `JWT_EXPIRES_IN` | `1h` | Token geçerlilik süresi |
+| `CORS_ORIGIN` | `http://localhost:5173` | İzin verilen frontend adresi (CORS) |
 
 ## REST API Sözleşmesi
 
