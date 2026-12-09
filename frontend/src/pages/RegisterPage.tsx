@@ -1,6 +1,10 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import axios from "axios";
+import { register as registerRequest } from "../api/auth-service";
+import { getErrorMessage } from "../api/client";
+import { useAuth } from "../context/AuthContext";
 
 interface RegisterErrors {
   name?: string;
@@ -10,15 +14,19 @@ interface RegisterErrors {
 }
 
 function RegisterPage() {
+  const { login } = useAuth();
+  const navigate = useNavigate();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [password2, setPassword2] = useState("");
   const [errors, setErrors] = useState<RegisterErrors>({});
-  const [sent, setSent] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
 
-  function handleSubmit(e: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (submitting) return;
     const found: RegisterErrors = {};
     if (name.trim().length < 3) {
       found.name = "Ad soyad en az 3 karakter olmalı.";
@@ -33,15 +41,36 @@ function RegisterPage() {
       found.password2 = "Şifreler aynı değil.";
     }
     setErrors(found);
-    setSent(Object.keys(found).length === 0);
+    if (Object.keys(found).length > 0) return;
+
+    setSubmitError("");
+    setSubmitting(true);
+    try {
+      await registerRequest({
+        name: name.trim(),
+        email: email.trim(),
+        password,
+      });
+      await login(email.trim(), password);
+      navigate("/admin");
+    } catch (err) {
+      if (axios.isAxiosError(err) && !err.response) {
+        setSubmitError("Sunucuya ulaşılamadı.");
+      } else if (axios.isAxiosError(err) && err.response?.status === 409) {
+        setSubmitError("Bu e-posta zaten kayıtlı.");
+      } else {
+        setSubmitError(getErrorMessage(err));
+      }
+      setSubmitting(false);
+    }
   }
 
   return (
     <>
       <h2 className="bolum-baslik">Kayıt Ol</h2>
-      {sent && (
-        <p className="mesaj mesaj-basari">
-          Form geçerli. Gerçek kayıt Sprint 10&apos;da eklenecek.
+      {submitError && (
+        <p className="mesaj mesaj-hata" role="alert">
+          {submitError}
         </p>
       )}
       <form className="form" noValidate onSubmit={handleSubmit}>
@@ -94,8 +123,8 @@ function RegisterPage() {
         </p>
 
         <p className="form-butonlar">
-          <button type="submit" className="buton">
-            Kayıt ol
+          <button type="submit" className="buton" disabled={submitting}>
+            {submitting ? "Kayıt yapılıyor..." : "Kayıt ol"}
           </button>
         </p>
       </form>
@@ -107,4 +136,3 @@ function RegisterPage() {
 }
 
 export default RegisterPage;
-

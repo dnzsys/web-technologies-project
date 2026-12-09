@@ -1,26 +1,18 @@
-# Kampüs Etkinlikleri — Web Teknolojileri Projesi
+# Kampüs Etkinlikleri — Web Teknolojileri Projesi (Full-Stack)
 
 **Öğrenci:** Deniz Opak (`2311012037`)  
 **Canlı Vercel Adresi:** https://denizopak-frontend.vercel.app
 
-Bu proje, Web Teknolojileri dersi kapsamında haftalık sprintler halinde geliştirilen **Kampüs Etkinlik Yönetim Sistemi** (`frontend/` ve `backend/`) uygulamasıdır.
+Bu proje, Web Teknolojileri dersi kapsamında geliştirilen **Kampüs Etkinlik Yönetim Sistemi** full-stack (`frontend/` + `backend/`) uygulamasıdır.
 
 ## Klasör Yapısı
 
-- **`frontend/`**: React + Vite + TypeScript SPA uygulaması (`http://localhost:5173`)
-- **`backend/`**: Node.js + Express REST API sunucusu (`http://localhost:3000`)
+- **`frontend/`**: React + Vite + TypeScript + Axios SPA uygulaması (`http://localhost:5173`)
+- **`backend/`**: Node.js + Express + MongoDB (Mongoose) + JWT REST API sunucusu (`http://localhost:3000`)
 
-## Kurulum ve Çalıştırma
+## Kurulum ve Çalıştırma (İki Terminal)
 
-### Frontend
-
-```bash
-cd frontend
-npm install
-npm run dev
-```
-
-### Backend (Sprint 7 & 8 — Express + MongoDB REST API)
+### 1. Backend
 
 ```bash
 cd backend
@@ -30,19 +22,13 @@ npm run seed
 npm run dev
 ```
 
-Detaylı REST API sözleşmesi için [`backend/README.md`](./backend/README.md) dosyasına, Postman koleksiyonu için [`backend/requests/kampus-api.json`](./backend/requests/kampus-api.json) dosyasına bakabilirsiniz.
+### 2. Frontend
 
-## Frontend Route Listesi (Sprint 6 + Vize)
+```bash
+cd frontend
+npm install
+cp .env.example .env
+npm run dev
+```
 
-| Adres | Sayfa Bileşeni | Açıklama |
-| :--- | :--- | :--- |
-| `/` | `HomePage` | Tarihe göre yaklaşan ilk 2 etkinliği listeler |
-| `/events` | `EventsPage` | Tüm etkinlikleri arama ve kategori filtresiyle listeler |
-| `/events/:id` | `EventDetailPage` | Seçili etkinliğin afişi, künyesi ve açıklamasını gösterir |
-| `/admin` | `AdminPage` | Etkinlik yönetim tablosu (yeni ekle, düzenle, onaylı sil) |
-| `/admin/new` | `AddEventPage` | Doğrulamalı kontrollü form ile yeni etkinlik ekler |
-| `/admin/:id/edit` | `EditEventPage` | Mevcut etkinlik bilgilerini formda doldurup günceller |
-| `/login` | `LoginPage` | Giriş formu ve alan doğrulaması (demo) |
-| `/register` | `RegisterPage` | Kayıt formu ve şifre eşleşme doğrulaması (demo) |
-| `/forgot-password` | `ForgotPasswordPage` | Şifre yenileme bağlantısı gönderim formu (demo) |
-| `*` | `NotFoundPage` | Eşleşmeyen adresler ve bulunamayan etkinlikler için 404 sayfası |
+Detaylı bilgi için [`backend/README.md`](./backend/README.md) ve [`frontend/README.md`](./frontend/README.md) dosyalarına bakabilirsiniz.

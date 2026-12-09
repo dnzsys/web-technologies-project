@@ -55,7 +55,45 @@ nav {
     padding: 0 max(var(--bosluk-m), calc((100% - 1200px) / 2)) var(--bosluk-m);
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: 0.4rem;
+}
+
+.menu-oturum {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.menu-kullanici {
+    color: white;
+    font-weight: bold;
+}
+
+.menu-cikis,
+button.menu-cikis {
+    background-color: transparent;
+    color: white;
+    border: 2px solid white;
+    min-height: 36px;
+    padding: 0.25rem 0.85rem;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.menu-cikis:hover,
+button.menu-cikis:hover {
+    background-color: white;
+    color: var(--renk-ana);
+    border-color: white;
+    text-decoration: none;
+}
+
+.bilgi {
+    color: #666;
+    font-style: italic;
 }
 
 nav a {
@@ -197,6 +235,12 @@ article a.buton:hover {
     background-color: var(--renk-ana-koyu);
     border-color: var(--renk-ana-koyu);
     color: #fff;
+}
+
+button:disabled,
+.buton:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
 }
 
 .buton-sil,
@@ -372,6 +416,13 @@ button.buton-sil:hover {
     background-color: #fff;
     border: 2px solid var(--renk-ana);
     color: var(--renk-ana-koyu);
+    font-weight: bold;
+}
+
+.mesaj-hata {
+    background-color: var(--renk-hata-zemin);
+    border: 2px solid var(--renk-hata);
+    color: var(--renk-hata);
     font-weight: bold;
 }
 

@@ -1,17 +1,50 @@
-import { useState } from "react";
-import { useEvents } from "../context/EventsContext";
-import type { Category } from "../types/campus-event";
-import { searchEvents, filterByCategory } from "../utils/filter-events";
+import { useEffect, useState } from "react";
+import { getErrorMessage } from "../api/client";
+import { getEvents } from "../api/event-service";
+import type { CampusEvent, Category } from "../types/campus-event";
 import EventFilter from "../components/events/EventFilter";
 import EventList from "../components/events/EventList";
 
+const categories: Category[] = ["Seminer", "Atölye", "Söyleşi", "Yarışma"];
+
 function EventsPage() {
-  const { events } = useEvents();
   const [searchText, setSearchText] = useState("");
   const [category, setCategory] = useState<Category | "">("");
+  const [events, setEvents] = useState<CampusEvent[]>([]);
+  const [loading, setLoading] = useState<boolean>(true);
+  const [error, setError] = useState<string>("");
 
-  const categories: Category[] = [...new Set(events.map((e) => e.category))];
-  const filtered = filterByCategory(searchEvents(events, searchText), category);
+  useEffect(() => {
+    let active = true;
+    setLoading(true);
+    setError("");
+
+    getEvents({
+      search: searchText.trim() || undefined,
+      category: category || undefined,
+    })
+      .then((list) => {
+        if (active) {
+          setEvents(list);
+        }
+      })
+      .catch((err) => {
+        if (active) {
+          setError(getErrorMessage(err));
+        }
+      })
+      .finally(() => {
+        if (active) {
+          setLoading(false);
+        }
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [searchText, category]);
+
+  const hasFilter = searchText.trim() !== "" || category !== "";
 
   return (
     <>
@@ -23,18 +56,31 @@ function EventsPage() {
         onSearchChange={setSearchText}
         onCategoryChange={setCategory}
       />
-      {filtered.length > 0 && (
-        <p id="sonuc" className="sonuc">
-          {filtered.length} etkinlik listeleniyor.
+      {loading ? (
+        <p className="sonuc">Yükleniyor...</p>
+      ) : error ? (
+        <p className="mesaj mesaj-hata" role="alert">
+          {error}
         </p>
+      ) : (
+        <>
+          {events.length > 0 && (
+            <p id="sonuc" className="sonuc">
+              {events.length} etkinlik listeleniyor.
+            </p>
+          )}
+          <EventList
+            events={events}
+            emptyText={
+              hasFilter
+                ? "Aramanıza uygun etkinlik bulunamadı."
+                : "Henüz etkinlik yok."
+            }
+          />
+        </>
       )}
-      <EventList
-        events={filtered}
-        emptyText="Aramanıza uygun etkinlik bulunamadı."
-      />
     </>
   );
 }
 
 export default EventsPage;
-
