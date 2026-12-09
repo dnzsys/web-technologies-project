@@ -22,7 +22,6 @@ function AdminPage() {
 
   return (
     <>
-      <h2 className="bolum-baslik">Etkinlik Yönetimi</h2>
       <p>
         <Link className="buton" to="/admin/new">
           + Yeni etkinlik

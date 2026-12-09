@@ -67,7 +67,6 @@ function RegisterPage() {
 
   return (
     <>
-      <h2 className="bolum-baslik">Kayıt Ol</h2>
       {submitError && (
         <p className="mesaj mesaj-hata" role="alert">
           {submitError}

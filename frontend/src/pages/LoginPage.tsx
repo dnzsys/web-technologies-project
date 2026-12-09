@@ -46,7 +46,6 @@ function LoginPage() {
 
   return (
     <>
-      <h2 className="bolum-baslik">Giriş Yap</h2>
       {submitError && (
         <p className="mesaj mesaj-hata" role="alert">
           {submitError}
